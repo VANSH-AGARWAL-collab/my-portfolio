@@ -69,7 +69,7 @@ Then visit: [http://localhost:3000](http://localhost:3000)
 Search for these placeholders in `index.html` and replace them with your actual details:
 
 1. **Email Address:**
-   - Search for `vansh.agarwal.dev@example.com`
+   - Search for `vanshagarwal14006@gmail.com`
    - Replace with your active professional email address in the `href="mailto:..."`, link text, and `data-copy="..."` attribute.
 2. **LinkedIn Profile URL:**
    - Search for `https://linkedin.com/in/vansh-agarwal`
