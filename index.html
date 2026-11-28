@@ -6,7 +6,19 @@
   <meta name="description" content="Portfolio of Vansh Agarwal - Computer Science & Engineering student at Asansol Engineering College (Class of 2029, CGPA 9.42). Aspiring Software Development Engineer (SDE) with experience in C++, DSA, Web Development, and AI.">
   <meta name="keywords" content="Vansh Agarwal, Software Engineer, SDE Intern, Computer Science, Asansol Engineering College, C++, Data Structures, Web Development, Flipkart, Amazon">
   <meta name="author" content="Vansh Agarwal">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#040816" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      } else {
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      }
+    } catch (e) {}
+  </script>
 
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:title" content="Vansh Agarwal | Computer Science Student & Aspiring Software Engineer">
@@ -15,6 +27,7 @@
   <meta property="og:url" content="https://github.com/VANSH-AGARWAL-collab">
 
   <title>Vansh Agarwal | Aspiring Software Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='700' font-size='26'%3EVA%3C/text%3E%3C/svg%3E">
 
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +37,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cosmic Starfield & Ambient Glow Backdrop -->
+  <div class="cosmic-backdrop" aria-hidden="true">
+    <canvas class="starfield-canvas" id="starfield-canvas"></canvas>
+    <div class="nebula-band"></div>
+    <div class="aurora-glow aurora-glow-1"></div>
+    <div class="aurora-glow aurora-glow-2"></div>
+    <div class="aurora-glow aurora-glow-3"></div>
+  </div>
+
+  <!-- Floating Right-Edge Section Progress Rail -->
+  <nav class="section-rail" aria-label="Section quick navigation">
+    <a href="#hero" class="rail-dot active" data-rail="hero" aria-label="Jump to Hero"><span class="rail-tooltip">Hero</span></a>
+    <a href="#about" class="rail-dot" data-rail="about" aria-label="Jump to About"><span class="rail-tooltip">About</span></a>
+    <a href="#skills" class="rail-dot" data-rail="skills" aria-label="Jump to Skills"><span class="rail-tooltip">Skills</span></a>
+    <a href="#projects" class="rail-dot" data-rail="projects" aria-label="Jump to Projects"><span class="rail-tooltip">Projects</span></a>
+    <a href="#education" class="rail-dot" data-rail="education" aria-label="Jump to Education"><span class="rail-tooltip">Education</span></a>
+    <a href="#learning" class="rail-dot" data-rail="learning" aria-label="Jump to Milestones"><span class="rail-tooltip">Console</span></a>
+    <a href="#arcade" class="rail-dot" data-rail="arcade" aria-label="Jump to Dev Arcade"><span class="rail-tooltip">Arcade</span></a>
+    <a href="#contact" class="rail-dot" data-rail="contact" aria-label="Jump to Contact"><span class="rail-tooltip">Contact</span></a>
+  </nav>
+
+  <!-- Custom Starlight Cursor (Fine Pointers Only) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+
   <!-- Skip to Main Content for Accessibility -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -42,11 +82,79 @@
           <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
           <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
           <li class="nav-item"><a href="#learning" class="nav-link">Milestones</a></li>
+          <li class="nav-item"><a href="#arcade" class="nav-link">Arcade</a></li>
           <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+        <!-- Quick-Jump Command Palette Trigger -->
+        <button type="button" class="cmd-trigger-btn" id="cmd-palette-btn" aria-label="Open quick command palette (Ctrl+K)" title="Quick commands (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="cmd-trigger-label">Search</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
+        <!-- 30s Recruiter Guided Tour Trigger -->
+        <button type="button" class="tour-trigger-btn" id="tour-start-btn" aria-label="Start 30-second guided portfolio tour" title="Start 30-second recruiter tour">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="tour-trigger-label">Tour</span>
+        </button>
+
+        <!-- Subtle UI Sound FX Toggle (Muted by Default) -->
+        <button type="button" class="icon-control-btn sfx-toggle-btn" id="sfx-toggle" aria-label="Enable subtle sound effects" title="Enable subtle sound effects">
+          <svg class="icon-sfx-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="icon-sfx-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+        <!-- Pause / Play Background Motion Control (WCAG 2.2.2) -->
+        <button type="button" class="icon-control-btn motion-toggle-btn" id="motion-toggle" aria-label="Pause background animations" title="Pause background animations">
+          <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button type="button" class="icon-control-btn theme-toggle-btn" id="theme-toggle" title="Toggle color theme">
+          <span class="theme-option theme-option-dark">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-option theme-option-light">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+
         <a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm header-github-btn" aria-label="Vansh Agarwal's GitHub Profile">
           <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
@@ -67,44 +175,65 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section" id="hero">
+      <div class="hero-perspective-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
           <div class="hero-text-col">
-            <div class="hero-badge">
+            <div class="hero-badge hero-animate" style="--stagger: 0;">
               <span class="badge-dot"></span>
               <span>Computer Science Undergraduate • Class of 2029</span>
             </div>
 
-            <h1 class="hero-title">
-              Hi, I'm <span class="text-accent">Vansh Agarwal</span>.
+            <h1 class="hero-title hero-animate" style="--stagger: 1;">
+              Hi, I'm <span class="text-accent hero-gradient-text" id="hero-name-fx" title="Hover or click to decode holographic text">Vansh Agarwal</span>.
             </h1>
 
-            <p class="hero-subtitle">
-              Computer Science Student | Aspiring Software Engineer
+            <p class="hero-subtitle hero-animate" style="--stagger: 2;">
+              Computer Science Student <span class="subtitle-divider" aria-hidden="true">|</span>
+              <span class="typed-role-wrapper">
+                <span class="typed-role" id="typed-role" role="button" tabindex="0" title="Click to cycle role" data-roles="Aspiring Software Engineer|C++ &amp; DSA Problem Solver|Full-Stack &amp; AI Builder">Aspiring Software Engineer</span><span class="typed-cursor" aria-hidden="true"></span>
+              </span>
             </p>
 
-            <p class="hero-intro">
+            <p class="hero-intro hero-animate" style="--stagger: 3;">
               I am developing my skills in programming, data structures and algorithms, web development, and AI/ML. Passionate about writing clean, efficient code and building practical software that solves real-world problems.
             </p>
 
-            <div class="hero-cta">
-              <a href="#projects" class="btn btn-primary">
+            <div class="hero-cta hero-animate" style="--stagger: 4;">
+              <a href="#projects" class="btn btn-primary btn-shimmer btn-magnetic">
                 <span>View My Projects</span>
                 <svg class="icon-arrow" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
                 </svg>
               </a>
-              <a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-magnetic">
                 <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
                 <span>Visit My GitHub</span>
               </a>
+              <button type="button" class="btn btn-outline btn-magnetic" id="open-resume-btn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Resume / Print CV</span>
+              </button>
             </div>
           </div>
 
-          <div class="hero-image-col">
-            <div class="hero-image-wrapper">
+          <div class="hero-image-col hero-animate" style="--stagger: 2;">
+            <div class="hero-image-wrapper" id="hero-parallax-stage">
+              <canvas class="hero-holo-canvas" id="hero-holo-canvas" width="440" height="440" aria-hidden="true"></canvas>
+              <div class="hero-orbit-outer" aria-hidden="true">
+                <span class="orbit-sat sat-1">C++</span>
+                <span class="orbit-sat sat-2">DSA</span>
+                <span class="orbit-sat sat-3">AI/ML</span>
+                <span class="orbit-sat sat-4">9.42</span>
+              </div>
+              <div class="hero-orbit-ring" aria-hidden="true"></div>
               <div class="hero-image-backdrop" aria-hidden="true"></div>
               <div class="hero-image-frame">
                 <img src="assets/profile.jpg" alt="Vansh Agarwal - Computer Science Student and Aspiring Software Engineer" class="hero-profile-img" width="340" height="340" fetchpriority="high">
@@ -118,7 +247,7 @@
         </div>
 
         <!-- Quick Metrics & Highlights -->
-        <div class="hero-highlights">
+        <div class="hero-highlights hero-animate" style="--stagger: 5;">
           <div class="highlight-item">
             <span class="highlight-label">Degree & Year</span>
             <span class="highlight-value">B.Tech CSE (2025–2029)</span>
@@ -126,7 +255,7 @@
           <div class="highlight-divider" aria-hidden="true"></div>
           <div class="highlight-item">
             <span class="highlight-label">Academic Record</span>
-            <span class="highlight-value">Current CGPA: 9.42 / 10</span>
+            <span class="highlight-value">Current CGPA: <span class="stat-counter" data-count-to="9.42" data-decimals="2">9.42</span> / 10</span>
           </div>
           <div class="highlight-divider" aria-hidden="true"></div>
           <div class="highlight-item">
@@ -145,32 +274,58 @@
             </a>
           </div>
         </div>
+
+        <!-- Infinite Kinetic Tech Stack Marquee -->
+        <div class="tech-marquee hero-animate" style="--stagger: 6;" aria-label="Core Technologies">
+          <div class="tech-marquee-track">
+            <span class="marquee-pill">C++ / STL</span>
+            <span class="marquee-pill">Data Structures &amp; Algorithms</span>
+            <span class="marquee-pill">Python &amp; Flask</span>
+            <span class="marquee-pill">React 19 &amp; TypeScript</span>
+            <span class="marquee-pill">SQLite</span>
+            <span class="marquee-pill">C Systems &amp; File I/O</span>
+            <span class="marquee-pill">SerpApi &amp; Hugging Face</span>
+            <span class="marquee-pill">JavaScript ES6+</span>
+            <span class="marquee-pill">Git &amp; GitHub</span>
+            <span class="marquee-pill" aria-hidden="true">C++ / STL</span>
+            <span class="marquee-pill" aria-hidden="true">Data Structures &amp; Algorithms</span>
+            <span class="marquee-pill" aria-hidden="true">Python &amp; Flask</span>
+            <span class="marquee-pill" aria-hidden="true">React 19 &amp; TypeScript</span>
+            <span class="marquee-pill" aria-hidden="true">SQLite</span>
+            <span class="marquee-pill" aria-hidden="true">C Systems &amp; File I/O</span>
+            <span class="marquee-pill" aria-hidden="true">SerpApi &amp; Hugging Face</span>
+            <span class="marquee-pill" aria-hidden="true">JavaScript ES6+</span>
+            <span class="marquee-pill" aria-hidden="true">Git &amp; GitHub</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- About Me Section -->
     <section class="section about-section" id="about">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Background</span>
+        <div class="section-header" data-reveal>
+          <span class="section-tag"><span class="tag-index" aria-hidden="true">01 //</span> Background</span>
           <h2 class="section-title">About Me</h2>
           <div class="section-underline"></div>
         </div>
 
-        <div class="about-grid">
+        <div class="about-grid section-indented">
           <div class="about-content">
-            <p class="lead-text">
-              I am an undergraduate Computer Science and Engineering student at <strong>Asansol Engineering College</strong>, set to graduate in <strong>2029</strong>. My journey is shaped by a deep curiosity about how software systems work and an earnest enthusiasm for computational problem-solving.
-            </p>
-            <p>
-              Right now, I dedicate substantial time to building strong fundamentals in <strong>Data Structures and Algorithms (DSA)</strong> using C++, understanding object-oriented design principles, and engineering web applications that solve practical issues. I believe in writing readable, maintainable code rather than relying on superficial shortcuts.
-            </p>
-            <p>
-              My goal is to secure a <strong>Software Development Engineer (SDE) internship</strong> at top tech companies like Flipkart and Amazon. I want to work alongside experienced engineering teams, understand scalable distributed systems, and contribute meaningfully to software used by millions of people.
-            </p>
+            <div class="about-prose" data-reveal>
+              <p class="lead-text">
+                I am an undergraduate Computer Science and Engineering student at <strong>Asansol Engineering College</strong>, set to graduate in <strong>2029</strong>. My journey is shaped by a deep curiosity about how software systems work and an earnest enthusiasm for computational problem-solving.
+              </p>
+              <p>
+                Right now, I dedicate substantial time to building strong fundamentals in <strong>Data Structures and Algorithms (DSA)</strong> using C++, understanding object-oriented design principles, and engineering web applications that solve practical issues. I believe in writing readable, maintainable code rather than relying on superficial shortcuts.
+              </p>
+              <p>
+                My goal is to secure a <strong>Software Development Engineer (SDE) internship</strong> at top tech companies like Flipkart and Amazon. I want to work alongside experienced engineering teams, understand scalable distributed systems, and contribute meaningfully to software used by millions of people.
+              </p>
+            </div>
 
             <div class="about-focus-cards">
-              <div class="focus-card">
+              <div class="focus-card interactive-card" data-reveal style="--reveal-delay: 80ms;">
                 <div class="focus-icon-box">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="16 18 22 12 16 6"></polyline>
@@ -183,7 +338,7 @@
                 </div>
               </div>
 
-              <div class="focus-card">
+              <div class="focus-card interactive-card" data-reveal style="--reveal-delay: 160ms;">
                 <div class="focus-icon-box">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -197,7 +352,7 @@
                 </div>
               </div>
 
-              <div class="focus-card">
+              <div class="focus-card interactive-card" data-reveal style="--reveal-delay: 240ms;">
                 <div class="focus-icon-box">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
@@ -211,53 +366,99 @@
             </div>
           </div>
 
-          <!-- Academic & Profile Summary Box -->
-          <div class="about-sidebar">
-            <div class="card summary-card">
-              <div class="summary-profile-header">
-                <img src="assets/profile.jpg" alt="Vansh Agarwal" class="summary-avatar" width="48" height="48" loading="lazy">
-                <div>
-                  <h3 class="summary-name">Vansh Agarwal</h3>
-                  <p class="summary-role">B.Tech CSE • Class of 2029</p>
-                </div>
-              </div>
-              <ul class="summary-list">
-                <li class="summary-item">
-                  <span class="summary-key">Institution</span>
-                  <span class="summary-val">Asansol Engineering College</span>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">Degree</span>
-                  <span class="summary-val">B.Tech in CSE</span>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">Graduation</span>
-                  <span class="summary-val">2029 (Expected)</span>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">Current CGPA</span>
-                  <span class="summary-val highlight-val">9.42 / 10.0</span>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">Primary Language</span>
-                  <span class="summary-val">C++ (for DSA)</span>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">Targeting</span>
-                  <span class="summary-val">SDE Internships (Flipkart, Amazon)</span>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">GitHub</span>
-                  <a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer" class="summary-link">@VANSH-AGARWAL-collab</a>
-                </li>
-                <li class="summary-item">
-                  <span class="summary-key">LeetCode</span>
-                  <a href="https://leetcode.com/u/VANSH_AGARWAL1234/" target="_blank" rel="noopener noreferrer" class="summary-link">@VANSH_AGARWAL1234</a>
-                </li>
-              </ul>
+          <!-- Academic & Profile Summary Box (3D Flippable Holographic ID Card) -->
+          <div class="about-sidebar" data-reveal style="--reveal-delay: 120ms;">
+            <div class="summary-flip-container" id="summary-flip-container">
+              <div class="summary-flip-inner">
+                <!-- Front Face -->
+                <div class="card summary-card interactive-card holo-card summary-face summary-face-front" id="summary-front">
+                  <div class="summary-profile-header">
+                    <img src="assets/profile.jpg" alt="Vansh Agarwal" class="summary-avatar" width="48" height="48" loading="lazy">
+                    <div class="summary-title-col">
+                      <h3 class="summary-name">Vansh Agarwal</h3>
+                      <p class="summary-role">B.Tech CSE • Class of 2029</p>
+                    </div>
+                    <button type="button" class="flip-card-btn" id="flip-to-back-btn" aria-label="Flip card to view engineering radar DNA" title="Flip for Engineering DNA">
+                      <span>DNA &orarr;</span>
+                    </button>
+                  </div>
+                  <ul class="summary-list">
+                    <li class="summary-item">
+                      <span class="summary-key">Institution</span>
+                      <span class="summary-val">Asansol Engineering College</span>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">Degree</span>
+                      <span class="summary-val">B.Tech in CSE</span>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">Graduation</span>
+                      <span class="summary-val">2029 (Expected)</span>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">Current CGPA</span>
+                      <span class="summary-val highlight-val">9.42 / 10.0</span>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">Primary Language</span>
+                      <span class="summary-val">C++ (for DSA)</span>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">Targeting</span>
+                      <span class="summary-val">SDE Internships (Flipkart, Amazon)</span>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">GitHub</span>
+                      <a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer" class="summary-link">@VANSH-AGARWAL-collab</a>
+                    </li>
+                    <li class="summary-item">
+                      <span class="summary-key">LeetCode</span>
+                      <a href="https://leetcode.com/u/VANSH_AGARWAL1234/" target="_blank" rel="noopener noreferrer" class="summary-link">@VANSH_AGARWAL1234</a>
+                    </li>
+                  </ul>
 
-              <div class="summary-footer">
-                <a href="#contact" class="btn btn-outline btn-full">Connect With Me</a>
+                  <div class="summary-footer">
+                    <a href="#contact" class="btn btn-outline btn-full">Connect With Me</a>
+                  </div>
+                </div>
+
+                <!-- Back Face: Engineering DNA Radar -->
+                <div class="card summary-card interactive-card holo-card summary-face summary-face-back" id="summary-back" inert>
+                  <div class="summary-profile-header">
+                    <div>
+                      <h3 class="summary-name">Engineering DNA</h3>
+                      <p class="summary-role">Core Focus Footprint</p>
+                    </div>
+                    <button type="button" class="flip-card-btn" id="flip-to-front-btn" aria-label="Flip back to profile summary" title="Flip back">
+                      <span>Profile &olarr;</span>
+                    </button>
+                  </div>
+
+                  <div class="radar-wrapper">
+                    <svg class="radar-svg" viewBox="0 0 260 220" role="img" aria-label="Engineering focus radar across C++ and DSA, Backend Flask, Frontend JS, C Systems, and AI Pipelines">
+                      <polygon class="radar-ring" points="130,30 215,92 182,190 78,190 45,92"></polygon>
+                      <polygon class="radar-ring" points="130,58 187,99 165,165 95,165 73,99"></polygon>
+                      <polygon class="radar-ring" points="130,86 158,107 148,139 112,139 102,107"></polygon>
+                      <line class="radar-axis" x1="130" y1="115" x2="130" y2="30"></line>
+                      <line class="radar-axis" x1="130" y1="115" x2="215" y2="92"></line>
+                      <line class="radar-axis" x1="130" y1="115" x2="182" y2="190"></line>
+                      <line class="radar-axis" x1="130" y1="115" x2="78" y2="190"></line>
+                      <line class="radar-axis" x1="130" y1="115" x2="45" y2="92"></line>
+                      <polygon class="radar-shape" points="130,38 198,97 170,174 88,176 58,95"></polygon>
+                      <text class="radar-label" x="130" y="18" text-anchor="middle">C++ &amp; DSA</text>
+                      <text class="radar-label" x="223" y="94" text-anchor="start">Flask / API</text>
+                      <text class="radar-label" x="190" y="206" text-anchor="middle">Frontend / JS</text>
+                      <text class="radar-label" x="70" y="206" text-anchor="middle">C Systems</text>
+                      <text class="radar-label" x="38" y="94" text-anchor="end">AI / NLP</text>
+                    </svg>
+                  </div>
+
+                  <p class="radar-note">Qualitative focus footprint derived from coursework (9.42 CGPA), daily LeetCode practice, and 5 verified projects.</p>
+
+                  <div class="summary-footer">
+                    <button type="button" class="btn btn-outline btn-full copy-btn" data-copy="https://github.com/VANSH-AGARWAL-collab">Copy GitHub Profile URL</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -268,18 +469,38 @@
     <!-- Technical Skills Section -->
     <section class="section skills-section bg-alt" id="skills">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Competencies</span>
-          <h2 class="section-title">Technical Skills</h2>
-          <div class="section-underline"></div>
-          <p class="section-subtitle">
-            Organized honestly by active coursework and genuine project implementations. No artificial percentages or unearned expert badges.
-          </p>
+        <div class="section-header" data-reveal>
+          <div class="skills-header-row">
+            <div>
+              <span class="section-tag"><span class="tag-index" aria-hidden="true">02 //</span> Competencies</span>
+              <h2 class="section-title">Technical Skills</h2>
+              <div class="section-underline"></div>
+              <p class="section-subtitle">
+                Organized honestly by active coursework and genuine project implementations. No artificial percentages or unearned expert badges.
+              </p>
+            </div>
+            <div class="skills-view-switch" role="tablist" aria-label="Skills Display Mode">
+              <button type="button" class="skills-view-btn active" role="tab" aria-selected="true" data-skills-view="grid" id="skills-tab-grid">Card Grid</button>
+              <button type="button" class="skills-view-btn" role="tab" aria-selected="false" data-skills-view="constellation" id="skills-tab-constellation">Constellation Graph</button>
+            </div>
+          </div>
         </div>
 
-        <div class="skills-grid">
+        <!-- Interactive Skill Constellation View -->
+        <div class="skill-constellation section-indented" id="skill-constellation" hidden>
+          <div class="constellation-toolbar">
+            <p class="constellation-hint">Hover or click any skill node to trace where it is applied across projects and coursework.</p>
+            <span class="constellation-readout" id="constellation-readout" aria-live="polite">Select a node to inspect connections</span>
+          </div>
+          <div class="constellation-stage" id="constellation-stage">
+            <svg class="constellation-lines" id="constellation-lines" viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="constellation-nodes" id="constellation-nodes"></div>
+          </div>
+        </div>
+
+        <div class="skills-grid section-indented" id="skills-grid">
           <!-- Programming Languages -->
-          <div class="skill-category-card">
+          <div class="skill-category-card interactive-card" data-reveal style="--reveal-delay: 0ms;">
             <div class="skill-category-header">
               <div class="category-icon-wrapper">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -313,7 +534,7 @@
           </div>
 
           <!-- Web Development -->
-          <div class="skill-category-card">
+          <div class="skill-category-card interactive-card" data-reveal style="--reveal-delay: 90ms;">
             <div class="skill-category-header">
               <div class="category-icon-wrapper">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -356,7 +577,7 @@
           </div>
 
           <!-- Core Computer Science -->
-          <div class="skill-category-card">
+          <div class="skill-category-card interactive-card" data-reveal style="--reveal-delay: 180ms;">
             <div class="skill-category-header">
               <div class="category-icon-wrapper">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -390,7 +611,7 @@
           </div>
 
           <!-- Developer Tools & Platforms -->
-          <div class="skill-category-card">
+          <div class="skill-category-card interactive-card" data-reveal style="--reveal-delay: 270ms;">
             <div class="skill-category-header">
               <div class="category-icon-wrapper">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -432,8 +653,8 @@
     <!-- Projects Section -->
     <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Portfolio Work</span>
+        <div class="section-header" data-reveal>
+          <span class="section-tag"><span class="tag-index" aria-hidden="true">03 //</span> Portfolio Work</span>
           <h2 class="section-title">Projects</h2>
           <div class="section-underline"></div>
           <p class="section-subtitle">
@@ -442,17 +663,23 @@
         </div>
 
         <!-- Category Filters -->
-        <div class="project-filters" role="tablist" aria-label="Project Categories">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (5)</button>
-          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI & Decision Support (2)</button>
-          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web & Full-Stack (3)</button>
-          <button class="filter-btn" data-filter="core" role="tab" aria-selected="false">Core Systems & C (1)</button>
+        <div class="project-filter-bar" data-reveal>
+          <div class="project-filters" role="tablist" aria-label="Project Categories">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (5)</button>
+            <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Decision Support (2)</button>
+            <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Full-Stack (3)</button>
+            <button class="filter-btn" data-filter="core" role="tab" aria-selected="false">Core Systems &amp; C (1)</button>
+          </div>
+          <div class="active-tech-filter" id="active-tech-filter" hidden>
+            <span class="active-tech-label">Tag: <strong id="active-tech-name"></strong></span>
+            <button type="button" class="clear-tech-btn" id="clear-tech-btn" aria-label="Clear technology tag filter">Clear &times;</button>
+          </div>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-grid section-indented" id="projects-grid">
 
           <!-- Project 1: OpportunityShield AI -->
-          <article class="project-card" data-category="ai web">
+          <article class="project-card interactive-card holo-card" data-project-id="opportunityshield" data-category="ai web" data-tech="python,flask,serpapi,sqlite,javascript,html5 / css3" data-reveal style="--reveal-delay: 0ms; view-transition-name: proj-opportunityshield;">
             <div class="project-card-top">
               <div class="project-badge hackathon-badge">
                 <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -469,6 +696,13 @@
             </div>
 
             <div class="project-content">
+              <div class="project-arch-preview" aria-hidden="true">
+                <span class="arch-node">Job Post</span>
+                <span class="arch-arrow">&rarr;</span>
+                <span class="arch-node arch-node-accent">SerpApi Multi-Engine</span>
+                <span class="arch-arrow">&rarr;</span>
+                <span class="arch-node">0–100 Risk Index</span>
+              </div>
               <h3 class="project-title">OpportunityShield AI</h3>
               <p class="project-tagline">Forensic Opportunity Investigation Platform for Jobseekers</p>
 
@@ -487,31 +721,36 @@
               </div>
 
               <div class="tech-stack-list">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Flask</span>
-                <span class="tech-tag">SerpApi</span>
-                <span class="tech-tag">SQLite</span>
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">HTML5 / CSS3</span>
+                <button type="button" class="tech-tag" data-tech="python">Python</button>
+                <button type="button" class="tech-tag" data-tech="flask">Flask</button>
+                <button type="button" class="tech-tag" data-tech="serpapi">SerpApi</button>
+                <button type="button" class="tech-tag" data-tech="sqlite">SQLite</button>
+                <button type="button" class="tech-tag" data-tech="javascript">JavaScript</button>
+                <button type="button" class="tech-tag" data-tech="html5 / css3">HTML5 / CSS3</button>
               </div>
             </div>
 
             <div class="project-card-footer">
-              <a href="https://github.com/VANSH-AGARWAL-collab/OpportunityShield-AI" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub Repository</span>
-              </a>
+              <div class="project-footer-actions">
+                <button type="button" class="btn btn-primary btn-sm case-study-btn" data-project-id="opportunityshield">
+                  <span>Case Study</span>
+                </button>
+                <a href="https://github.com/VANSH-AGARWAL-collab/OpportunityShield-AI" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
               <span class="status-indicator">
                 <span class="indicator-dot"></span>
-                <span>Hackathon Finalist Project</span>
+                <span>Hackathon Finalist</span>
               </span>
             </div>
           </article>
 
           <!-- Project 2: JalRakshak AI -->
-          <article class="project-card" data-category="ai web">
+          <article class="project-card interactive-card holo-card" data-project-id="jalrakshak" data-category="ai web" data-tech="react 19,typescript,tailwind css,leaflet / osm,node.js,rest api" data-reveal style="--reveal-delay: 90ms; view-transition-name: proj-jalrakshak;">
             <div class="project-card-top">
               <div class="project-badge platform-badge">
                 <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -528,6 +767,13 @@
             </div>
 
             <div class="project-content">
+              <div class="project-arch-preview" aria-hidden="true">
+                <span class="arch-node">Depth Pin</span>
+                <span class="arch-arrow">&rarr;</span>
+                <span class="arch-node arch-node-accent">Explainable Risk</span>
+                <span class="arch-arrow">&rarr;</span>
+                <span class="arch-node">Pump Triage</span>
+              </div>
               <h3 class="project-title">JalRakshak AI (जल रक्षक)</h3>
               <p class="project-tagline">Urban Waterlogging Decision Support Platform</p>
 
@@ -546,22 +792,27 @@
               </div>
 
               <div class="tech-stack-list">
-                <span class="tech-tag">React 19</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Leaflet / OSM</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">REST API</span>
+                <button type="button" class="tech-tag" data-tech="react 19">React 19</button>
+                <button type="button" class="tech-tag" data-tech="typescript">TypeScript</button>
+                <button type="button" class="tech-tag" data-tech="tailwind css">Tailwind CSS</button>
+                <button type="button" class="tech-tag" data-tech="leaflet / osm">Leaflet / OSM</button>
+                <button type="button" class="tech-tag" data-tech="node.js">Node.js</button>
+                <button type="button" class="tech-tag" data-tech="rest api">REST API</button>
               </div>
             </div>
 
             <div class="project-card-footer">
-              <a href="https://github.com/VANSH-AGARWAL-collab/JalRakshak-AI" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub Repository</span>
-              </a>
+              <div class="project-footer-actions">
+                <button type="button" class="btn btn-primary btn-sm case-study-btn" data-project-id="jalrakshak">
+                  <span>Case Study</span>
+                </button>
+                <a href="https://github.com/VANSH-AGARWAL-collab/JalRakshak-AI" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
               <span class="status-indicator">
                 <span class="indicator-dot"></span>
                 <span>Full-Stack Prototype</span>
@@ -570,7 +821,7 @@
           </article>
 
           <!-- Project 3: AI Emotion Detection -->
-          <article class="project-card" data-category="ai web">
+          <article class="project-card interactive-card holo-card" data-project-id="emotion" data-category="ai web" data-tech="python,flask,hugging face,sqlite,html5 / css3" data-reveal style="--reveal-delay: 140ms; view-transition-name: proj-emotion;">
             <div class="project-card-top">
               <div class="project-badge nlp-badge">
                 <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -605,21 +856,26 @@
               </div>
 
               <div class="tech-stack-list">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Flask</span>
-                <span class="tech-tag">Hugging Face</span>
-                <span class="tech-tag">SQLite / DB</span>
-                <span class="tech-tag">HTML5 / CSS3</span>
+                <button type="button" class="tech-tag" data-tech="python">Python</button>
+                <button type="button" class="tech-tag" data-tech="flask">Flask</button>
+                <button type="button" class="tech-tag" data-tech="hugging face">Hugging Face</button>
+                <button type="button" class="tech-tag" data-tech="sqlite">SQLite / DB</button>
+                <button type="button" class="tech-tag" data-tech="html5 / css3">HTML5 / CSS3</button>
               </div>
             </div>
 
             <div class="project-card-footer">
-              <a href="https://github.com/VANSH-AGARWAL-collab/ai-emotion-detection" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub Repository</span>
-              </a>
+              <div class="project-footer-actions">
+                <button type="button" class="btn btn-primary btn-sm case-study-btn" data-project-id="emotion">
+                  <span>Case Study</span>
+                </button>
+                <a href="https://github.com/VANSH-AGARWAL-collab/ai-emotion-detection" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
               <span class="status-indicator">
                 <span class="indicator-dot"></span>
                 <span>NLP Web Application</span>
@@ -628,7 +884,7 @@
           </article>
 
           <!-- Project 4: JavaScript Todo App -->
-          <article class="project-card" data-category="web">
+          <article class="project-card interactive-card holo-card" data-project-id="todo" data-category="web" data-tech="javascript,html5 / css3,web storage api" data-reveal style="--reveal-delay: 180ms; view-transition-name: proj-todo;">
             <div class="project-card-top">
               <div class="project-badge web-badge">
                 <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -663,20 +919,25 @@
               </div>
 
               <div class="tech-stack-list">
-                <span class="tech-tag">JavaScript (ES6+)</span>
-                <span class="tech-tag">HTML5</span>
-                <span class="tech-tag">CSS3</span>
-                <span class="tech-tag">Web Storage API</span>
+                <button type="button" class="tech-tag" data-tech="javascript">JavaScript (ES6+)</button>
+                <button type="button" class="tech-tag" data-tech="html5 / css3">HTML5</button>
+                <button type="button" class="tech-tag" data-tech="html5 / css3">CSS3</button>
+                <button type="button" class="tech-tag" data-tech="web storage api">Web Storage API</button>
               </div>
             </div>
 
             <div class="project-card-footer">
-              <a href="https://github.com/VANSH-AGARWAL-collab/javascript-todo-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub Repository</span>
-              </a>
+              <div class="project-footer-actions">
+                <button type="button" class="btn btn-primary btn-sm case-study-btn" data-project-id="todo">
+                  <span>Case Study</span>
+                </button>
+                <a href="https://github.com/VANSH-AGARWAL-collab/javascript-todo-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
               <span class="status-indicator">
                 <span class="indicator-dot"></span>
                 <span>Vanilla JS Project</span>
@@ -685,7 +946,7 @@
           </article>
 
           <!-- Project 5: Library Management System -->
-          <article class="project-card" data-category="core">
+          <article class="project-card interactive-card holo-card" data-project-id="library" data-category="core" data-tech="c language,file handling,data structures,console cli" data-reveal style="--reveal-delay: 220ms; view-transition-name: proj-library;">
             <div class="project-card-top">
               <div class="project-badge systems-badge">
                 <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -720,20 +981,25 @@
               </div>
 
               <div class="tech-stack-list">
-                <span class="tech-tag">C Language</span>
-                <span class="tech-tag">File Handling</span>
-                <span class="tech-tag">Data Structures</span>
-                <span class="tech-tag">Console CLI</span>
+                <button type="button" class="tech-tag" data-tech="c language">C Language</button>
+                <button type="button" class="tech-tag" data-tech="file handling">File Handling</button>
+                <button type="button" class="tech-tag" data-tech="data structures">Data Structures</button>
+                <button type="button" class="tech-tag" data-tech="console cli">Console CLI</button>
               </div>
             </div>
 
             <div class="project-card-footer">
-              <a href="https://github.com/VANSH-AGARWAL-collab/library-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub Repository</span>
-              </a>
+              <div class="project-footer-actions">
+                <button type="button" class="btn btn-primary btn-sm case-study-btn" data-project-id="library">
+                  <span>Case Study</span>
+                </button>
+                <a href="https://github.com/VANSH-AGARWAL-collab/library-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
               <span class="status-indicator">
                 <span class="indicator-dot"></span>
                 <span>C Systems Program</span>
@@ -743,7 +1009,7 @@
 
         </div>
 
-        <div class="project-note-banner">
+        <div class="project-note-banner section-indented" data-reveal>
           <div class="note-icon">
             <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
@@ -759,14 +1025,14 @@
     <!-- Education Section -->
     <section class="section education-section bg-alt" id="education">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Academics</span>
+        <div class="section-header" data-reveal>
+          <span class="section-tag"><span class="tag-index" aria-hidden="true">04 //</span> Academics</span>
           <h2 class="section-title">Education</h2>
           <div class="section-underline"></div>
         </div>
 
-        <div class="education-card-wrapper">
-          <div class="card education-card">
+        <div class="education-card-wrapper section-indented" data-reveal>
+          <div class="card education-card interactive-card">
             <div class="edu-card-header">
               <div class="edu-logo-box">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -819,18 +1085,18 @@
     <!-- Problem Solving & Milestones Section -->
     <section class="section learning-section" id="learning">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Continuous Growth</span>
-          <h2 class="section-title">Problem Solving & Milestones</h2>
+        <div class="section-header" data-reveal>
+          <span class="section-tag"><span class="tag-index" aria-hidden="true">05 //</span> Continuous Growth</span>
+          <h2 class="section-title">Problem Solving &amp; Milestones</h2>
           <div class="section-underline"></div>
           <p class="section-subtitle">
             Verifiable learning milestones and competitive programming activity.
           </p>
         </div>
 
-        <div class="milestones-grid">
+        <div class="milestones-grid section-indented">
           <!-- LeetCode Card -->
-          <div class="milestone-card">
+          <div class="milestone-card interactive-card" data-reveal style="--reveal-delay: 0ms;">
             <div class="milestone-header">
               <div class="milestone-icon-box leetcode-icon">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -857,7 +1123,7 @@
           </div>
 
           <!-- Hackathon Milestone Card -->
-          <div class="milestone-card">
+          <div class="milestone-card interactive-card" data-reveal style="--reveal-delay: 90ms;">
             <div class="milestone-header">
               <div class="milestone-icon-box hackathon-icon">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -884,7 +1150,7 @@
           </div>
 
           <!-- Academic Standing Milestone Card -->
-          <div class="milestone-card">
+          <div class="milestone-card interactive-card" data-reveal style="--reveal-delay: 180ms;">
             <div class="milestone-header">
               <div class="milestone-icon-box cgpa-icon">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -906,14 +1172,289 @@
             </div>
           </div>
         </div>
+
+        <!-- Interactive Engineering Console (DSA Snippet + Profile JSON + Mini Shell) -->
+        <div class="terminal-widget section-indented" data-reveal style="--reveal-delay: 120ms;">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="t-dot t-dot-red"></span>
+              <span class="t-dot t-dot-yellow"></span>
+              <span class="t-dot t-dot-green"></span>
+            </div>
+            <div class="terminal-tabs" role="tablist" aria-label="Engineering Console Views">
+              <button type="button" class="terminal-tab active" role="tab" aria-selected="true" aria-controls="panel-cpp" id="tab-cpp" data-terminal-tab="cpp">dsa_pattern.cpp</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" aria-controls="panel-viz" id="tab-viz" data-terminal-tab="viz">visualize_algo</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" aria-controls="panel-json" id="tab-json" data-terminal-tab="json">profile.json</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" aria-controls="panel-shell" id="tab-shell" data-terminal-tab="shell">interactive_shell</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline copy-btn terminal-copy-btn" id="copy-snippet-btn" data-copy="// Binary Search on Sorted Array (O(log n) time, O(1) space)
+int binarySearch(const vector&lt;int&gt;&amp; nums, int target) {
+  int left = 0, right = static_cast&lt;int&gt;(nums.size()) - 1;
+  while (left &lt;= right) {
+    int mid = left + (right - left) / 2;
+    if (nums[mid] == target) return mid;
+    if (nums[mid] &lt; target) left = mid + 1;
+    else right = mid - 1;
+  }
+  return -1;
+}" aria-label="Copy C++ snippet to clipboard">
+              <span>Copy C++</span>
+            </button>
+          </div>
+
+          <div class="terminal-body">
+            <!-- Panel 1: C++ DSA Snippet -->
+            <div class="terminal-panel active" id="panel-cpp" role="tabpanel" aria-labelledby="tab-cpp">
+<pre class="terminal-code"><code><span class="code-line"><span class="line-no">01</span><span class="tok-comment">// Binary Search on Sorted Array — O(log n) time, O(1) space</span></span>
+<span class="code-line"><span class="line-no">02</span><span class="tok-kw">int</span> <span class="tok-fn">binarySearch</span>(<span class="tok-kw">const</span> vector&lt;<span class="tok-kw">int</span>&gt;&amp; nums, <span class="tok-kw">int</span> target) {</span>
+<span class="code-line"><span class="line-no">03</span>  <span class="tok-kw">int</span> left = <span class="tok-num">0</span>, right = <span class="tok-kw">static_cast</span>&lt;<span class="tok-kw">int</span>&gt;(nums.size()) - <span class="tok-num">1</span>;</span>
+<span class="code-line"><span class="line-no">04</span>  <span class="tok-kw">while</span> (left &lt;= right) {</span>
+<span class="code-line"><span class="line-no">05</span>    <span class="tok-kw">int</span> mid = left + (right - left) / <span class="tok-num">2</span>; <span class="tok-comment">// overflow-safe</span></span>
+<span class="code-line"><span class="line-no">06</span>    <span class="tok-kw">if</span> (nums[mid] == target) <span class="tok-kw">return</span> mid;</span>
+<span class="code-line"><span class="line-no">07</span>    <span class="tok-kw">if</span> (nums[mid] &lt; target) left = mid + <span class="tok-num">1</span>;</span>
+<span class="code-line"><span class="line-no">08</span>    <span class="tok-kw">else</span> right = mid - <span class="tok-num">1</span>;</span>
+<span class="code-line"><span class="line-no">09</span>  }</span>
+<span class="code-line"><span class="line-no">10</span>  <span class="tok-kw">return</span> -<span class="tok-num">1</span>;</span>
+<span class="code-line"><span class="line-no">11</span>}</span></code></pre>
+            </div>
+
+            <!-- Panel 2: Live Algorithm Visualizer (Binary Search + Audio-Reactive Sorting Race) -->
+            <div class="terminal-panel" id="panel-viz" role="tabpanel" aria-labelledby="tab-viz" hidden>
+              <div class="viz-mode-bar">
+                <div class="viz-mode-switch" role="tablist" aria-label="Algorithm Visualizer Mode">
+                  <button type="button" class="shell-chip active" role="tab" aria-selected="true" id="viz-mode-search">Binary Search O(log n)</button>
+                  <button type="button" class="shell-chip" role="tab" aria-selected="false" id="viz-mode-sort">Sorting Race (Quick vs Insertion)</button>
+                  <button type="button" class="shell-chip" role="tab" aria-selected="false" id="viz-mode-bfs">Pathfinder Maze (BFS)</button>
+                </div>
+              </div>
+
+              <!-- Sub-view A: Binary Search -->
+              <div id="viz-search-view">
+                <div class="viz-controls">
+                  <div class="viz-target-group">
+                    <label for="viz-target" class="viz-label">Target Value:</label>
+                    <input type="number" id="viz-target" class="viz-input" value="42" min="1" max="99">
+                  </div>
+                  <div class="viz-actions">
+                    <button type="button" class="shell-chip" id="viz-run-btn">Run O(log n)</button>
+                    <button type="button" class="shell-chip" id="viz-step-btn">Step</button>
+                    <button type="button" class="shell-chip" id="viz-reset-btn">Reset</button>
+                  </div>
+                </div>
+                <div class="viz-array" id="viz-array" aria-label="Sorted array for binary search visualization"></div>
+                <p class="viz-status" id="viz-status" aria-live="polite">Sorted array ready (N = 10). Press Run or Step to trace left, mid, and right pointers.</p>
+              </div>
+
+              <!-- Sub-view B: Audio-Reactive Sorting Race -->
+              <div id="viz-sort-view" hidden>
+                <div class="viz-controls">
+                  <span class="viz-label">Side-by-side comparison (enable Sound FX for pitch tones)</span>
+                  <div class="viz-actions">
+                    <button type="button" class="shell-chip" id="sort-race-btn">Start Race</button>
+                    <button type="button" class="shell-chip" id="sort-shuffle-btn">Shuffle Array</button>
+                  </div>
+                </div>
+                <div class="sort-race-grid">
+                  <div class="sort-lane">
+                    <div class="sort-lane-head">
+                      <strong>Quick Sort</strong>
+                      <span class="sort-ops" id="quick-ops">0 ops</span>
+                    </div>
+                    <div class="sort-bars" id="quick-bars"></div>
+                  </div>
+                  <div class="sort-lane">
+                    <div class="sort-lane-head">
+                      <strong>Insertion Sort</strong>
+                      <span class="sort-ops" id="insertion-ops">0 ops</span>
+                    </div>
+                    <div class="sort-bars" id="insertion-bars"></div>
+                  </div>
+                </div>
+                <p class="viz-status" id="sort-status" aria-live="polite">Ready to race Quick Sort O(n log n) vs Insertion Sort O(n²).</p>
+              </div>
+
+              <!-- Sub-view C: Interactive BFS Shortest-Path Maze -->
+              <div id="viz-bfs-view" hidden>
+                <div class="viz-controls">
+                  <span class="viz-label">Click cells to toggle walls, then trace BFS shortest path</span>
+                  <div class="viz-actions">
+                    <button type="button" class="shell-chip" id="bfs-run-btn">Find Shortest Path</button>
+                    <button type="button" class="shell-chip" id="bfs-maze-btn">Random Maze</button>
+                    <button type="button" class="shell-chip" id="bfs-clear-btn">Clear Walls</button>
+                  </div>
+                </div>
+                <div class="bfs-grid" id="bfs-grid" aria-label="12 by 6 pathfinding grid"></div>
+                <p class="viz-status" id="bfs-status" aria-live="polite">Start (S) → Target (T) ready. Draw walls or generate a random maze.</p>
+              </div>
+            </div>
+
+            <!-- Panel 3: Profile JSON -->
+            <div class="terminal-panel" id="panel-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+<pre class="terminal-code"><code><span class="code-line"><span class="line-no">01</span>{</span>
+<span class="code-line"><span class="line-no">02</span>  <span class="tok-key">"name"</span>: <span class="tok-str">"Vansh Agarwal"</span>,</span>
+<span class="code-line"><span class="line-no">03</span>  <span class="tok-key">"college"</span>: <span class="tok-str">"Asansol Engineering College"</span>,</span>
+<span class="code-line"><span class="line-no">04</span>  <span class="tok-key">"degree"</span>: <span class="tok-str">"B.Tech CSE (2025-2029)"</span>,</span>
+<span class="code-line"><span class="line-no">05</span>  <span class="tok-key">"cgpa"</span>: <span class="tok-num">9.42</span>,</span>
+<span class="code-line"><span class="line-no">06</span>  <span class="tok-key">"primaryDsaLanguage"</span>: <span class="tok-str">"C++"</span>,</span>
+<span class="code-line"><span class="line-no">07</span>  <span class="tok-key">"targetRole"</span>: <span class="tok-str">"SDE Intern (Flipkart, Amazon)"</span>,</span>
+<span class="code-line"><span class="line-no">08</span>  <span class="tok-key">"coreStack"</span>: [<span class="tok-str">"C++"</span>, <span class="tok-str">"C"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"Flask"</span>, <span class="tok-str">"JavaScript"</span>, <span class="tok-str">"SQLite"</span>]</span>
+<span class="code-line"><span class="line-no">09</span>}</span></code></pre>
+            </div>
+
+            <!-- Panel 3: Interactive Mini Shell -->
+            <div class="terminal-panel" id="panel-shell" role="tabpanel" aria-labelledby="tab-shell" hidden>
+              <div class="shell-output" id="shell-output" aria-live="polite">
+                <p class="shell-line"><span class="shell-prompt">vansh@portfolio:~$</span> <span class="shell-muted">Try: whoami, skills, projects, cgpa, matrix, warp, vortex, reset, help</span></p>
+              </div>
+              <div class="shell-quick-chips">
+                <button type="button" class="shell-chip" data-shell-cmd="whoami">whoami</button>
+                <button type="button" class="shell-chip" data-shell-cmd="matrix">matrix</button>
+                <button type="button" class="shell-chip" data-shell-cmd="warp">warp</button>
+                <button type="button" class="shell-chip" data-shell-cmd="vortex">vortex</button>
+                <button type="button" class="shell-chip" data-shell-cmd="reset">reset</button>
+                <button type="button" class="shell-chip" data-shell-cmd="clear">clear</button>
+              </div>
+              <form class="shell-input-row" id="shell-form">
+                <label for="shell-input" class="shell-prompt">vansh@portfolio:~$</label>
+                <input type="text" id="shell-input" class="shell-input" placeholder="Type a command (e.g. help)..." autocomplete="off" spellcheck="false">
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Dev Arcade & XP Hub -->
+    <section class="section arcade-section bg-alt" id="arcade">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-tag"><span class="tag-index" aria-hidden="true">06 //</span> Playable Sandbox</span>
+          <h2 class="section-title">Dev Arcade &amp; XP Arena</h2>
+          <div class="section-underline"></div>
+          <p class="section-subtitle">
+            Stay as long as you want &mdash; blast bugs in space, race your coding WPM, or master Big-O 2048 to earn XP and unlock developer ranks. High scores save automatically.
+          </p>
+        </div>
+
+        <!-- Persistent XP & Achievement HUD -->
+        <div class="arcade-xp-bar section-indented" data-reveal>
+          <div class="xp-rank-block">
+            <span class="xp-level-pill" id="xp-level-pill">LV 1</span>
+            <div class="xp-meta">
+              <strong class="xp-rank-title" id="xp-rank-title">Code Initiate</strong>
+              <span class="xp-numbers" id="xp-numbers">0 / 250 XP</span>
+            </div>
+          </div>
+          <div class="xp-progress-track" role="progressbar" aria-label="Developer XP progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-progress-track">
+            <div class="xp-progress-fill" id="xp-progress-fill"></div>
+          </div>
+          <div class="xp-badges" id="xp-badges" aria-label="Unlocked achievement badges">
+            <span class="xp-badge" data-badge="bug-hunter" title="Score 300+ in Cosmic Bug Blaster">Bug Hunter</span>
+            <span class="xp-badge" data-badge="speed-typist" title="Hit 55+ WPM in Code Type Racer">Speed Typist</span>
+            <span class="xp-badge" data-badge="matrix-256" title="Reach tile 256+ in Big-O 2048">Matrix 256</span>
+            <span class="xp-badge" data-badge="cosmic-ops" title="Trigger Supernova or solve BFS Maze">Cosmic Ops</span>
+          </div>
+        </div>
+
+        <!-- Arcade Cabinet Container -->
+        <div class="arcade-cabinet section-indented" data-reveal style="--reveal-delay: 80ms;">
+          <div class="arcade-tabs" role="tablist" aria-label="Dev Arcade Games">
+            <button type="button" class="arcade-tab active" role="tab" aria-selected="true" aria-controls="arcade-panel-blaster" id="arcade-tab-blaster" data-arcade-tab="blaster">
+              <span>Cosmic Bug Blaster</span>
+              <small class="arcade-best" id="best-blaster">Best: 0</small>
+            </button>
+            <button type="button" class="arcade-tab" role="tab" aria-selected="false" aria-controls="arcade-panel-typer" id="arcade-tab-typer" data-arcade-tab="typer">
+              <span>Code Type Racer</span>
+              <small class="arcade-best" id="best-typer">Best: 0 WPM</small>
+            </button>
+            <button type="button" class="arcade-tab" role="tab" aria-selected="false" aria-controls="arcade-panel-2048" id="arcade-tab-2048" data-arcade-tab="2048">
+              <span>Big-O 2048</span>
+              <small class="arcade-best" id="best-2048">Best: 0</small>
+            </button>
+          </div>
+
+          <!-- Game 1: Cosmic Bug Blaster (Canvas 2D) -->
+          <div class="arcade-panel active" id="arcade-panel-blaster" role="tabpanel" aria-labelledby="arcade-tab-blaster">
+            <div class="arcade-telemetry">
+              <span>Score: <strong id="blaster-score">0</strong></span>
+              <span>Wave: <strong id="blaster-wave">1</strong></span>
+              <span>Combo: <strong id="blaster-combo">x1</strong></span>
+              <span>Lives: <strong id="blaster-lives">3</strong></span>
+              <span class="blaster-power" id="blaster-power">Weapon: Laser</span>
+            </div>
+            <div class="blaster-stage">
+              <canvas id="blaster-canvas" width="760" height="400" tabindex="0" aria-label="Cosmic Bug Blaster game canvas. Move with mouse, touch, or A/D/Arrow keys. Press Space for EMP burst."></canvas>
+              <div class="blaster-overlay" id="blaster-overlay">
+                <h3 id="blaster-overlay-title">Cosmic Bug Blaster</h3>
+                <p id="blaster-overlay-desc">Destroy falling runtime bugs (<code>NaN</code>, <code>404</code>, <code>SEGFAULT</code>) &amp; collect power-ups. Defeat Boss waves every 5 levels!</p>
+                <div class="blaster-overlay-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="blaster-start-btn">Launch Mission</button>
+                </div>
+                <small class="arcade-hint">Move: Mouse / Touch / A-D / Arrows &bull; EMP Nova: Space (charges every 12 kills)</small>
+              </div>
+            </div>
+            <div class="arcade-controls-row">
+              <button type="button" class="shell-chip" id="blaster-pause-btn">Pause / Resume</button>
+              <button type="button" class="shell-chip" id="blaster-emp-btn" disabled>EMP Nova (0/12)</button>
+              <button type="button" class="shell-chip" id="blaster-restart-btn">Restart Run</button>
+            </div>
+          </div>
+
+          <!-- Game 2: Code Type Racer -->
+          <div class="arcade-panel" id="arcade-panel-typer" role="tabpanel" aria-labelledby="arcade-tab-typer" hidden>
+            <div class="arcade-telemetry">
+              <span>WPM: <strong id="typer-wpm">0</strong></span>
+              <span>Accuracy: <strong id="typer-acc">100%</strong></span>
+              <span>Streak: <strong id="typer-streak">0</strong></span>
+              <span>Snippet: <strong id="typer-title">Binary Search (C++)</strong></span>
+            </div>
+            <div class="typer-progress-track">
+              <div class="typer-progress-fill" id="typer-progress-fill"></div>
+            </div>
+            <div class="typer-prompt" id="typer-prompt" aria-label="Code snippet to type"></div>
+            <label for="typer-input" class="sr-only">Type the code snippet above</label>
+            <textarea id="typer-input" class="typer-input" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Click here and start typing the code snippet above..."></textarea>
+            <div class="arcade-controls-row">
+              <button type="button" class="shell-chip" id="typer-reset-btn">Restart Snippet</button>
+              <button type="button" class="shell-chip" id="typer-next-btn">Next Language Snippet</button>
+              <span class="typer-status" id="typer-status" aria-live="polite">Timer starts on your first keystroke.</span>
+            </div>
+          </div>
+
+          <!-- Game 3: Big-O 2048 -->
+          <div class="arcade-panel" id="arcade-panel-2048" role="tabpanel" aria-labelledby="arcade-tab-2048" hidden>
+            <div class="arcade-telemetry">
+              <span>Score: <strong id="g2048-score">0</strong></span>
+              <span>Max Tile: <strong id="g2048-max">2</strong></span>
+              <span>Moves: <strong id="g2048-moves">0</strong></span>
+              <span id="g2048-status" aria-live="polite">Merge matching Big-O powers to reach 2048!</span>
+            </div>
+            <div class="g2048-layout">
+              <div class="g2048-board" id="g2048-board" tabindex="0" aria-label="Big-O 2048 puzzle grid. Use Arrow keys, WASD, swipe, or buttons to slide tiles."></div>
+              <div class="g2048-side">
+                <div class="g2048-dpad" aria-label="Directional controls">
+                  <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Slide tiles up">&uarr;</button>
+                  <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Slide tiles left">&larr;</button>
+                  <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Slide tiles down">&darr;</button>
+                  <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Slide tiles right">&rarr;</button>
+                </div>
+                <div class="arcade-controls-row g2048-actions">
+                  <button type="button" class="shell-chip" id="g2048-undo-btn">Undo</button>
+                  <button type="button" class="shell-chip" id="g2048-new-btn">New Board</button>
+                </div>
+                <p class="arcade-hint">Click the board and use Arrow keys / WASD, swipe on touch, or tap arrows.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="section contact-section bg-alt" id="contact">
+    <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Get in Touch</span>
+        <div class="section-header" data-reveal>
+          <span class="section-tag"><span class="tag-index" aria-hidden="true">07 //</span> Get in Touch</span>
           <h2 class="section-title">Contact</h2>
           <div class="section-underline"></div>
           <p class="section-subtitle">
@@ -921,9 +1462,9 @@
           </p>
         </div>
 
-        <div class="contact-grid">
+        <div class="contact-grid section-indented">
           <!-- Email Contact Card -->
-          <div class="contact-card">
+          <div class="contact-card interactive-card" data-reveal style="--reveal-delay: 0ms;">
             <div class="contact-icon-wrapper">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -934,10 +1475,10 @@
             <p class="contact-card-desc">Direct email inquiry for internship opportunities or collaborations.</p>
             
             <div class="contact-action-group">
-              <a href="mailto:vansh.agarwal.dev@example.com" id="email-link" class="contact-primary-link">
-                vansh.agarwal.dev@example.com
+              <a href="mailto:vanshagarwal14006@gmail.com" id="email-link" class="contact-primary-link">
+                vanshagarwal14006@gmail.com
               </a>
-              <button class="btn btn-sm btn-outline copy-btn" id="copy-email-btn" data-copy="vansh.agarwal.dev@example.com" aria-label="Copy email address to clipboard">
+              <button class="btn btn-sm btn-outline copy-btn" id="copy-email-btn" data-copy="vanshagarwal14006@gmail.com" aria-label="Copy email address to clipboard">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -949,7 +1490,7 @@
           </div>
 
           <!-- GitHub Contact Card -->
-          <div class="contact-card">
+          <div class="contact-card interactive-card" data-reveal style="--reveal-delay: 80ms;">
             <div class="contact-icon-wrapper">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
@@ -974,7 +1515,7 @@
           </div>
 
           <!-- LinkedIn Contact Card -->
-          <div class="contact-card">
+          <div class="contact-card interactive-card" data-reveal style="--reveal-delay: 160ms;">
             <div class="contact-icon-wrapper">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -999,7 +1540,7 @@
           </div>
 
           <!-- LeetCode Contact Card -->
-          <div class="contact-card">
+          <div class="contact-card interactive-card" data-reveal style="--reveal-delay: 240ms;">
             <div class="contact-icon-wrapper leetcode-icon-contact">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                 <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .271 3.524 5.26 5.26 0 0 0 2.215 2.508l4.49 2.457a1.36 1.36 0 0 0 1.306-.038l6.883-4.13a1.376 1.376 0 0 0 .666-1.18V2.75a1.375 1.375 0 0 0-1.375-1.375l-2.884-1.375zm-1.846 4.793l1.838.877v7.502l-4.708 2.823-3.073-1.682a2.535 2.535 0 0 1-1.063-1.206 2.66 2.66 0 0 1-.131-1.696 2.54 2.54 0 0 1 .581-1.013l2.846-3.048 3.71-3.557z"/>
@@ -1025,7 +1566,7 @@
         </div>
 
         <!-- Honest Recruiter Note -->
-        <div class="contact-banner">
+        <div class="contact-banner section-indented" data-reveal>
           <p>
             <strong>Looking for an SDE Intern?</strong> I am keen on discussing internship opportunities, engineering culture, and real-world system challenges. Email me directly or message me via LinkedIn!
           </p>
@@ -1051,6 +1592,7 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#education">Education</a></li>
+          <li><a href="#arcade">Arcade</a></li>
           <li><a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://leetcode.com/u/VANSH_AGARWAL1234/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
         </ul>
@@ -1067,11 +1609,240 @@
   </div>
 
   <!-- Back to Top Button -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top of page">
+  <button class="back-to-top btn-magnetic" id="back-to-top" aria-label="Back to top of page">
     <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
       <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
     </svg>
   </button>
+
+  <!-- Floating Ask Portfolio AI Recruiter Q&A Button -->
+  <button type="button" class="qa-fab btn-magnetic" id="qa-fab" aria-label="Ask questions about Vansh Agarwal's portfolio">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask About Vansh</span>
+  </button>
+
+  <!-- Project Case-Study Modal Dialog -->
+  <dialog class="portfolio-dialog project-dialog" id="project-dialog" closedby="any" aria-labelledby="project-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <span class="dialog-badge" id="project-dialog-badge"></span>
+        <button type="button" class="dialog-close-btn" id="project-dialog-close" aria-label="Close project case study" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <h1 class="dialog-title" id="project-dialog-title">Project Title</h1>
+      <p class="dialog-tagline" id="project-dialog-tagline"></p>
+      <p class="dialog-summary" id="project-dialog-summary"></p>
+
+      <div class="dialog-architecture">
+        <div class="arch-block">
+          <h2>Problem &amp; Context</h2>
+          <p id="project-dialog-problem"></p>
+        </div>
+        <div class="arch-block">
+          <h2>Engineering Approach</h2>
+          <p id="project-dialog-approach"></p>
+        </div>
+      </div>
+
+      <div class="dialog-features-box">
+        <h2>Implemented Highlights</h2>
+        <ul class="features-list" id="project-dialog-features"></ul>
+      </div>
+
+      <!-- Interactive Project Sandbox Simulator & Data-Flow Inspector -->
+      <div class="dialog-interactive-section">
+        <div class="dialog-mode-switch" role="tablist" aria-label="Interactive Project View">
+          <button type="button" class="sim-chip active" role="tab" aria-selected="true" id="dialog-tab-sim">Live Simulator</button>
+          <button type="button" class="sim-chip" role="tab" aria-selected="false" id="dialog-tab-flow">System Data-Flow</button>
+        </div>
+        <div class="dialog-simulator" id="project-dialog-simulator" hidden></div>
+        <div class="dialog-simulator" id="project-dialog-flow" hidden></div>
+      </div>
+
+      <div class="dialog-tech-row" id="project-dialog-tech"></div>
+
+      <div class="dialog-footer">
+        <a href="https://github.com/VANSH-AGARWAL-collab" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="project-dialog-github">
+          <span>Open GitHub Repository</span>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="btn btn-outline btn-sm">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Quick-Jump Command Palette Dialog (Ctrl+K / /) -->
+  <dialog class="portfolio-dialog command-dialog" id="command-dialog" closedby="any" aria-labelledby="command-dialog-title">
+    <div class="dialog-surface command-surface">
+      <div class="command-search-bar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h1 class="sr-only" id="command-dialog-title">Quick Command Palette</h1>
+        <input type="search" id="command-search" class="command-input" placeholder="Type a section, project, or action..." autocomplete="off" aria-label="Search sections and actions" autofocus>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="Close command palette">
+            <kbd class="cmd-esc-kbd">Esc</kbd>
+          </button>
+        </form>
+      </div>
+      <ul class="command-list" id="command-list" role="listbox" aria-label="Available commands"></ul>
+      <div class="command-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate</span>
+        <span><kbd>Enter</kbd> select</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Printable Resume / CV Preview Dialog -->
+  <dialog class="portfolio-dialog resume-dialog" id="resume-dialog" closedby="any" aria-labelledby="resume-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <span class="dialog-badge">Printable Resume Summary</span>
+        <button type="button" class="dialog-close-btn" id="resume-dialog-close" aria-label="Close resume summary" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <h1 class="dialog-title" id="resume-dialog-title">Vansh Agarwal</h1>
+      <p class="dialog-tagline">B.Tech CSE (Class of 2029) &bull; Asansol Engineering College &bull; CGPA: 9.42 / 10.0</p>
+
+      <div class="resume-summary-grid">
+        <div class="arch-block">
+          <h2>Education &amp; Focus</h2>
+          <p>Computer Science &amp; Engineering undergraduate targeting SDE internships (Flipkart, Amazon). Daily DSA practice in C++ alongside full-stack Python/Flask &amp; JavaScript engineering.</p>
+        </div>
+        <div class="arch-block">
+          <h2>Core Stack</h2>
+          <p>C++, C, Python, JavaScript (ES6+), Flask, React &amp; Tailwind CSS, SQLite, HTML5, CSS3, Git &amp; GitHub.</p>
+        </div>
+        <div class="arch-block">
+          <h2>Featured Projects</h2>
+          <ul class="features-list">
+            <li><strong>OpportunityShield AI</strong> — SerpApi India Hackathon 2026 forensic job-scam analyzer (Python, Flask, SerpApi, SQLite).</li>
+            <li><strong>JalRakshak AI</strong> — Urban waterlogging decision support &amp; municipal triage platform (React 19, TypeScript, Leaflet, Node.js).</li>
+            <li><strong>AI Emotion Detection</strong> — NLP sentiment classifier via Hugging Face &amp; Flask.</li>
+            <li><strong>Library Management System</strong> — Persistent file-record CLI in C (<code>stdio.h</code>, structs).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary btn-sm" id="print-resume-btn">
+          <span>Print / Save as PDF</span>
+        </button>
+        <form method="dialog">
+          <button type="submit" class="btn btn-outline btn-sm">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 30-Second Guided Recruiter Tour Floating Controller -->
+  <aside class="tour-bar" id="tour-bar" aria-label="Guided Portfolio Tour" hidden>
+    <div class="tour-bar-content">
+      <span class="tour-step-badge" id="tour-step-badge">1 / 5</span>
+      <div class="tour-copy">
+        <strong class="tour-title" id="tour-title">Hero Highlight</strong>
+        <p class="tour-desc" id="tour-desc">Quick overview of key qualifications.</p>
+      </div>
+    </div>
+    <div class="tour-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="tour-prev-btn">Prev</button>
+      <button type="button" class="btn btn-primary btn-sm" id="tour-next-btn">Next</button>
+      <button type="button" class="dialog-close-btn" id="tour-exit-btn" aria-label="Exit guided tour">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Client-Side "Ask About Vansh" Recruiter Q&A Assistant Dialog -->
+  <dialog class="portfolio-dialog qa-dialog" id="qa-dialog" closedby="any" aria-labelledby="qa-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <span class="dialog-badge">Verified Portfolio Q&amp;A</span>
+        <button type="button" class="dialog-close-btn" id="qa-dialog-close" aria-label="Close Q&amp;A assistant" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <h1 class="dialog-title" id="qa-dialog-title">Ask About Vansh</h1>
+      <p class="dialog-tagline">Instant answers sourced strictly from Vansh's portfolio records &amp; codebases.</p>
+
+      <div class="qa-presets">
+        <button type="button" class="sim-chip" data-qa-q="Why hire Vansh for an SDE intern role?">Why hire for SDE Intern?</button>
+        <button type="button" class="sim-chip" data-qa-q="Explain OpportunityShield AI architecture">OpportunityShield AI</button>
+        <button type="button" class="sim-chip" data-qa-q="Explain JalRakshak AI">JalRakshak AI</button>
+        <button type="button" class="sim-chip" data-qa-q="What is his C++ and Core CS background?">C++ &amp; Core CS</button>
+      </div>
+
+      <div class="qa-messages" id="qa-messages" aria-live="polite">
+        <div class="qa-msg qa-msg-bot">Ask a question below or pick a quick topic above to inspect Vansh's skills, academics (9.42 CGPA), or project engineering choices.</div>
+      </div>
+
+      <form class="qa-form" id="qa-form">
+        <input type="text" id="qa-input" class="qa-input" placeholder="Ask about skills, CGPA, projects, or internships..." autocomplete="off" aria-label="Ask a question about Vansh">
+        <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Floating Cosmos & Accent FX Lab Dock -->
+  <aside class="fx-dock" id="fx-dock" aria-label="Visual Effects and Accent Controls">
+    <button type="button" class="fx-dock-toggle btn-magnetic" id="fx-dock-toggle" aria-expanded="false" aria-controls="fx-dock-panel" title="Open FX Lab & Accent Switcher">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"></path>
+      </svg>
+      <span>FX Lab</span>
+    </button>
+    <div class="fx-dock-panel" id="fx-dock-panel" hidden>
+      <div class="fx-group">
+        <span class="fx-label">Cosmos Physics</span>
+        <div class="fx-btn-row">
+          <button type="button" class="sim-chip active" data-fx-mode="stars">Stars</button>
+          <button type="button" class="sim-chip" data-fx-mode="warp">Warp</button>
+          <button type="button" class="sim-chip" data-fx-mode="vortex">Vortex</button>
+          <button type="button" class="sim-chip" data-fx-mode="matrix">Matrix</button>
+          <button type="button" class="sim-chip fx-burst-btn" id="fx-supernova-btn">Supernova!</button>
+        </div>
+      </div>
+      <div class="fx-group">
+        <span class="fx-label">Text FX Style</span>
+        <div class="fx-btn-row">
+          <button type="button" class="sim-chip active" data-text-fx="prism">Prism</button>
+          <button type="button" class="sim-chip" data-text-fx="cyber">Cyber</button>
+          <button type="button" class="sim-chip" data-text-fx="neon">Neon</button>
+          <button type="button" class="sim-chip" data-text-fx="kinetic">Kinetic</button>
+        </div>
+      </div>
+      <div class="fx-group">
+        <span class="fx-label">Accent Spectrum</span>
+        <div class="fx-swatch-row">
+          <button type="button" class="fx-swatch active" data-accent="blue" aria-label="Cosmic Blue accent" title="Cosmic Blue"></button>
+          <button type="button" class="fx-swatch" data-accent="violet" aria-label="Nebula Violet accent" title="Nebula Violet"></button>
+          <button type="button" class="fx-swatch" data-accent="emerald" aria-label="Cyber Emerald accent" title="Cyber Emerald"></button>
+          <button type="button" class="fx-swatch" data-accent="amber" aria-label="Solar Gold accent" title="Solar Gold"></button>
+          <button type="button" class="fx-swatch" data-accent="rose" aria-label="Crimson Nova accent" title="Crimson Nova"></button>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <script src="script.js"></script>
 </body>
